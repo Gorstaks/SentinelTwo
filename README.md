@@ -158,3 +158,10 @@ releases/   Built executables, one folder per version
 ## License
 
 No license file is present. Add one before accepting outside contributions or redistributing.
+
+## Release and build dependencies
+
+- **Dependencies:** Windows and .NET Framework 4.8 compiler tools (`csc.exe`). SentinelTwo has no NuGet dependencies.
+- **Version:** update `version.txt`.
+- **Build:** run `build.bat` from the repository root; it creates `bin\SentinelTwo.exe`.
+- **Publish manually:** authenticate `gh` with `gh auth login`, then run `gh release create v<VERSION> bin\SentinelTwo.exe --title "SentinelTwo <VERSION>" --generate-notes`; alternatively create the tag/release in GitHub and upload the executable. Pushing code does not build or publish a release.
