@@ -43,7 +43,7 @@ tests\bin\SentinelTwo.Tests.exe                 :: unit tests, no elevation need
 tests\bin\SentinelTwo.Tests.exe --integration   :: also touches the live machine
 ```
 
-The GitHub Actions workflow builds on every push and pull request. On `main`, it publishes a release tagged `v<version>` if none exists for that version.
+Build locally with the steps above and publish the executable manually as described in [Release and build dependencies](#release-and-build-dependencies). Automated GitHub workflows have been removed.
 
 ## Usage
 
