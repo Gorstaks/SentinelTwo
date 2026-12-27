@@ -1,5 +1,7 @@
 # SentinelTwo
 
+**Read before running.** `rotator-install` immediately clears the target account password. Response commands can stop legitimate processes or quarantine files. Test recovery on a disposable machine first.
+
 A single-file Windows endpoint monitor and response tool, written in C# 5 for .NET Framework 4.8. It has no NuGet dependencies and builds with the `csc.exe` that ships with Windows.
 
 SentinelTwo began as a port of two PowerShell tools, AntivirusLite (a behavioral monitor) and PasswordRotator. It has since gained file scanning, persistence reporting, and several recovery commands. It is a userland agent. It does not block execution before it happens and has no kernel component.
@@ -101,7 +103,7 @@ Put your own SHA-256 hashes, one per line, in `%ProgramData%\SentinelTwo\signatu
 
 Safeguards that apply to these commands:
 
-- Processes are never killed if they are critical system processes (System, smss, csrss, wininit, winlogon, lsass, services), live under the Windows directory, or are SentinelTwo or one of its ancestors.
+- The agent tries to exclude critical system processes (System, smss, csrss, wininit, winlogon, lsass, services), live under the Windows directory, or are SentinelTwo or one of its ancestors.
 - Firewall rules cannot target files under the Windows directory or SentinelTwo itself. Only rules recorded in the manifest can be removed.
 - Persistence cleanup only removes entries whose target matches a quarantine manifest entry: the original path is gone and the quarantined file's SHA-256 still matches.
 
@@ -164,4 +166,10 @@ No license file is present. Add one before accepting outside contributions or re
 - **Dependencies:** Windows and .NET Framework 4.8 compiler tools (`csc.exe`). SentinelTwo has no NuGet dependencies.
 - **Version:** update `version.txt`.
 - **Build:** run `build.bat` from the repository root; it creates `bin\SentinelTwo.exe`.
-- **Publish manually:** authenticate `gh` with `gh auth login`, then run `gh release create v<VERSION> bin\SentinelTwo.exe --title "SentinelTwo <VERSION>" --generate-notes`; alternatively create the tag/release in GitHub and upload the executable. Pushing code does not build or publish a release.
+- **Publish manually:** authenticate `gh` with `gh auth login`, then run `gh release create v<VERSION> bin\SentinelTwo.exe --title "SentinelTwo <VERSION>" --generate-notes`; alternatively create the tag/release in GitHub and upload the executable. Check workflow triggers before publishing manually.
+
+## Legal disclaimer
+
+Monitoring can expose private activity and automated responses can interrupt legitimate programs. Use only with authorization and any required consent. Review detections and keep independent backups.
+
+This project is provided as is. To the extent permitted by law, the authors and contributors disclaim warranties and liability for harm arising from its use. This notice does not change any applicable license or limit rights that the law protects.
