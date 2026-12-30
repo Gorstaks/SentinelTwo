@@ -5,6 +5,8 @@ using System.Net;
 using System.Security.Principal;
 using System.Threading;
 
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
+
 namespace SentinelTwo
 {
     internal static class Program
@@ -13,7 +15,6 @@ namespace SentinelTwo
         {
             try
             {
-                ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
                 if (IntPtr.Size != 8) throw new InvalidOperationException("Use 64-bit Windows.");
 
                 string command = args.Length > 0 ? args[0].ToLowerInvariant() : "";

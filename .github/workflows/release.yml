@@ -57,6 +57,9 @@ jobs:
         run: |
           $files = @(Get-ChildItem bin\SentinelTwo.exe -File | ForEach-Object FullName)
           if ($files.Count -eq 0) { throw 'No release files produced' }
+          $hash = (Get-FileHash $files[0] -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path $files[0] -Leaf)" | Set-Content SHA256SUMS.txt -Encoding ascii
+          $files += 'SHA256SUMS.txt'
           gh release create "v${{ steps.ver.outputs.version }}" @files `
             --title "SentinelTwo ${{ steps.ver.outputs.version }}" `
             --target ${{ github.sha }} `
